@@ -1,0 +1,60 @@
+{
+  "name": "modbros_discord",
+  "displayName": "Voice Control for Discord",
+  "author": "ModBros",
+  "description": "Shows who is in your current Discord voice channel and who is speaking, and lets you mute or deafen yourself from MoBro",
+  "assembly": "Plugin.Discord.dll",
+  "localization": "Resources/Localization",
+  "executionMode": "UserSession",
+  "repository": "https://github.com/ModBros/mobro-plugin-discord",
+  "homepage": null,
+  "tags": [
+    "discord",
+    "voice",
+    "chat",
+    "communication"
+  ],
+  "dependencies": [
+    {
+      "name": "discord",
+      "label": "dependency_discord_label",
+      "description": "dependency_discord_desc",
+      "required": true,
+      "link": "https://discord.com/download"
+    },
+    {
+      "name": "discord_account",
+      "label": "dependency_account_label",
+      "description": "dependency_account_desc",
+      "required": true
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "name": "user_order",
+      "label": "setting_user_order_label",
+      "description": "setting_user_order_desc",
+      "required": true,
+      "defaultValue": "join",
+      "options": [
+        {
+          "label": "setting_user_order_join",
+          "value": "join"
+        },
+        {
+          "label": "setting_user_order_alphabetical",
+          "value": "alphabetical"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "name": "include_self",
+      "label": "setting_include_self_label",
+      "description": "setting_include_self_desc",
+      "required": false,
+      "defaultValue": true
+    }
+  ]
+}

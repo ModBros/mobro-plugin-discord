@@ -1,0 +1,10 @@
+bin
+obj
+*.zip
+
+# plans, session notes and research (local only)
+.plan
+
+# local debug output: RPC captures and logs contain Discord user, guild and channel IDs
+*.log
+captures
