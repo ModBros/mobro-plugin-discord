@@ -81,7 +81,7 @@ public partial class PluginTests
     var labels = JsonSerializer.Deserialize<Dictionary<string, string>>(File("Resources", "Localization", $"{language}.json"))!;
     string[] items =
     [
-      $"categories.{Ids.Category}",
+      ..MetricCatalog.Categories.Select(id => $"categories.{id}"),
       ..MetricCatalog.Groups.Select(id => $"groups.{id}"),
       ..MetricCatalog.All.Select(metric => $"metrics.{metric.Id}"),
       ..Actions().Select(action => $"actions.{action.Id}")

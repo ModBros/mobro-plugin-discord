@@ -204,14 +204,19 @@ internal sealed class DiscordState(UserOrder order = UserOrder.Join, bool includ
         ["voice_channel_name"] = connected ? _channelName : null,
         ["voice_server_name"] = connected ? _serverName : null,
         ["voice_user_count"] = connected ? (double)_users.Count : null,
+        ["voice_user_names"] = connected && inChannel ? Names(listed) : null,
         ["voice_user_overflow"] = connected ? (double)Math.Max(0, listed.Count - Ids.UserSlots) : null,
         ["voice_speaking_count"] = connected ? (double)_speaking.Count : null,
+        ["voice_speaking_names"] = connected && inChannel
+          ? Names(_users.Where(user => _speaking.Contains(user.Id)).ToList())
+          : null,
         ["voice_last_speaker_name"] = connected ? _lastSpeaker : null,
         ["voice_ping"] = connected ? _ping : null,
 
         ["self_name"] = connected ? _selfName : null,
         ["self_avatar_url"] = connected ? _selfAvatar : null,
         [Ids.SelfMuted] = connected ? MicrophoneOff : null,
+        ["self_microphone_on"] = connected ? !MicrophoneOff : null,
         [Ids.SelfDeafened] = connected ? _deafened : null,
         ["self_speaking"] = connected ? _selfId != null && _speaking.Contains(_selfId) : null,
         ["self_server_muted"] = self?.ServerMuted,
@@ -236,6 +241,13 @@ internal sealed class DiscordState(UserOrder order = UserOrder.Join, bool includ
 
       return values;
     }
+  }
+
+  /// <summary>One text to read, with as many people as there are slots: MoBro cuts long texts.</summary>
+  private static string Names(List<VoiceUser> users)
+  {
+    var names = string.Join(", ", users.Take(Ids.UserSlots).Select(user => user.Name));
+    return users.Count > Ids.UserSlots ? $"{names} +{users.Count - Ids.UserSlots}" : names;
   }
 
   private List<VoiceUser> Listed(VoiceUser? self)

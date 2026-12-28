@@ -83,6 +83,23 @@ public class StateTests
   }
 
   [Fact]
+  public void NamesAsOneText()
+  {
+    var state = NewState(users: [User(1, "Alex"), new FakeUser(Self, "me"), User(2, "Sam")]);
+    Assert.Equal("me, Alex, Sam", state.GetValues()["voice_user_names"]);
+    Assert.Equal("", state.GetValues()["voice_speaking_names"]);
+    state.SetSpeaking(Speaker("1002"), true);
+    state.SetSpeaking(Speaker("1001"), true);
+    Assert.Equal("Alex, Sam", state.GetValues()["voice_speaking_names"]);
+
+    var full = NewState(users: Enumerable.Range(1, 28).Select(number => User(number)).ToArray());
+    Assert.EndsWith("user25 +3", (string)full.GetValues()["voice_user_names"]!);
+    full.SetChannel(null, null);
+    Assert.Null(full.GetValues()["voice_user_names"]);
+    Assert.Null(full.GetValues()["voice_speaking_names"]);
+  }
+
+  [Fact]
   public void NameAndPicture()
   {
     var nick = new FakeUser("80351110224678912", "nelly") { GlobalName = "Nelly", Nick = "Captain", Avatar = "a_12" };
@@ -100,6 +117,7 @@ public class StateTests
     var state = NewState();
     state.SetVoiceSettings(new JsonObject { ["mute"] = false, ["deaf"] = true });
     Assert.Equal(true, state.GetValues()[Ids.SelfMuted]);
+    Assert.Equal(false, state.GetValues()["self_microphone_on"]);
     state.SetVoiceSettings(new JsonObject { ["deaf"] = false });
     Assert.Equal(false, state.GetValues()[Ids.SelfMuted]);
   }

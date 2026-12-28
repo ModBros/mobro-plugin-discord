@@ -6,7 +6,7 @@ widget packs and layouts. The full ID in a layout is `modbros_discord.<id>`. A t
 ## Rules
 
 - **One value per metric.** People are 25 fixed slots with two digits. Listen to `voice_user_count` and show only the slots in use.
-- **Unknown is `null`**, never `0`, `-1` or an empty text. Every field of an empty slot is `null`. Without a connection
+- **Unknown is `null`**, never `0`, `-1` or an empty text (only `voice_speaking_names` is empty while nobody speaks). Every field of an empty slot is `null`. Without a connection
   everything is `null` except the connection and the last action. Without a voice channel the counts are `0`.
 - **Text is shown as it is, except for `<`.** MoBro removes HTML tags from text values and drops values that are JSON. So the
   plugin sends `‹` instead of `<`, and an invisible character in front of a name such as `[1]`.
@@ -15,7 +15,10 @@ widget packs and layouts. The full ID in a layout is `modbros_discord.<id>`. A t
   in the list at all (plugin setting "Show yourself"). For people who were there first, the order is the one Discord sends.
 - **Speaking** changes the moment Discord reports it. A widget should fade the ring itself, short pauses in a sentence count
   as silence.
-- **No IDs.** The plugin keeps the IDs of people, channels and servers to itself.
+- **No IDs of their own.** Channels and servers come without an ID. The address of a profile picture contains the number of the
+  Discord account, Discord offers no other one.
+- **Lists as text** (`*_names`) are for reading, separated by commas. Never take them apart, a name can contain a comma: use the slots.
+- **Categories, groups and labels** can change, IDs do not. The builder filters by category and searches labels and descriptions.
 
 ## Connection
 
@@ -33,8 +36,10 @@ widget packs and layouts. The full ID in a layout is `modbros_discord.<id>`. A t
 | `voice_channel_name` | Text | `null` for a private call without a name. |
 | `voice_server_name` | Text | `null` in private calls. |
 | `voice_user_count` | Numeric | Everybody in the channel, including the user. |
+| `voice_user_names` | Text | Everybody of the list as one text, `Alex, Sam`. At most 25, then `+3`. |
 | `voice_user_overflow` | Numeric | People that do not fit into the slots, for "+3". |
 | `voice_speaking_count` | Numeric | People speaking right now. |
+| `voice_speaking_names` | Text | Everybody who speaks right now as one text. Empty text while it is quiet, `null` without a channel. |
 | `voice_last_speaker_name` | Text | Who started to speak last. Stays until the channel changes. |
 | `voice_ping` | Numeric | Milliseconds, average of the last pings. Updates every 5 seconds. |
 
@@ -45,6 +50,7 @@ widget packs and layouts. The full ID in a layout is `modbros_discord.<id>`. A t
 | `self_name` | Text | Display name, not the name on the server. |
 | `self_avatar_url` | Text | Address of a PNG with 128 pixels. |
 | `self_muted` | Boolean | Whether the microphone is off. Also `true` while deafened, as in Discord. Works without a voice channel. |
+| `self_microphone_on` | Boolean | The opposite of `self_muted`, for widgets that show `true` in green. |
 | `self_deafened` | Boolean | Whether the sound of Discord is off. Works without a voice channel. |
 | `self_speaking` | Boolean |  |
 | `self_server_muted` | Boolean | Muted by a moderator, the user cannot change that. `null` without a voice channel. |

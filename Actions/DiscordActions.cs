@@ -14,19 +14,19 @@ internal sealed class DiscordActions(DiscordRuntime runtime, DiscordState state,
 
   public IEnumerable<IMoBroItem> Items() =>
   [
-    Action("mute_toggle", Ids.SelfMuted, () => SetMutedAsync(null)),
-    Action("mute_on", Ids.SelfMuted, () => SetMutedAsync(true)),
-    Action("mute_off", Ids.SelfMuted, () => SetMutedAsync(false)),
-    Action("deafen_toggle", Ids.SelfDeafened, () => SetDeafenedAsync(null)),
-    Action("deafen_on", Ids.SelfDeafened, () => SetDeafenedAsync(true)),
-    Action("deafen_off", Ids.SelfDeafened, () => SetDeafenedAsync(false)),
-    Action("channel_leave", Ids.VoiceConnected, LeaveAsync),
-    Action("login", Ids.Connected, () =>
+    Action("mute_toggle", Ids.CategoryMe, Ids.GroupMe, Ids.SelfMuted, () => SetMutedAsync(null)),
+    Action("mute_on", Ids.CategoryMe, Ids.GroupMe, Ids.SelfMuted, () => SetMutedAsync(true)),
+    Action("mute_off", Ids.CategoryMe, Ids.GroupMe, Ids.SelfMuted, () => SetMutedAsync(false)),
+    Action("deafen_toggle", Ids.CategoryMe, Ids.GroupMe, Ids.SelfDeafened, () => SetDeafenedAsync(null)),
+    Action("deafen_on", Ids.CategoryMe, Ids.GroupMe, Ids.SelfDeafened, () => SetDeafenedAsync(true)),
+    Action("deafen_off", Ids.CategoryMe, Ids.GroupMe, Ids.SelfDeafened, () => SetDeafenedAsync(false)),
+    Action("channel_leave", Ids.CategoryChannel, Ids.GroupChannel, Ids.VoiceConnected, LeaveAsync),
+    Action("login", Ids.CategoryStatus, Ids.GroupConnection, Ids.Connected, () =>
     {
       runtime.RequestLogin();
       return Task.CompletedTask;
     }),
-    Action("logout", Ids.Connected, () => runtime.LogoutAsync())
+    Action("logout", Ids.CategoryStatus, Ids.GroupConnection, Ids.Connected, () => runtime.LogoutAsync())
   ];
 
   /// <param name="muted">Null for the opposite of now.</param>
@@ -86,11 +86,11 @@ internal sealed class DiscordActions(DiscordRuntime runtime, DiscordState state,
     }
   }
 
-  private IMoBroItem Action(string id, string metric, Func<Task> work) => MoBroItem.CreateAction()
+  private IMoBroItem Action(string id, string category, string group, string metric, Func<Task> work) => MoBroItem.CreateAction()
     .WithId(id)
     .WithLabel($"actions.{id}.title", $"actions.{id}.desc")
-    .OfCategory(Ids.Category)
-    .OfGroup(Ids.GroupActions)
+    .OfCategory(category)
+    .OfGroup(group)
     .WithMetric(metric)
     .WithAsyncHandler(_ => RunAsync(id, work))
     .Build();

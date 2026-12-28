@@ -17,7 +17,7 @@ Created and provided by ModBros. Not affiliated with or endorsed by Discord Inc.
 
 - **Your voice channel**: name, server, number of people and ping.
 - **Who is there**: up to 25 people with name, picture, mute and deafen.
-- **Who is speaking**: for every person, the moment Discord shows it.
+- **Who is speaking**: for every person, and all names in one line.
 - **Your microphone**: whether you are muted or deafened, also outside of a channel.
 
 ### Buttons
