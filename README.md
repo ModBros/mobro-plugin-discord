@@ -62,7 +62,7 @@ trying again, and renews the login before it connects.
 
 ### Release
 
-Discord only lets invited testers use the app "ModBros" until it approves it. The app is a **Public Client** with the redirect
+Discord only lets invited testers use the app "MoBro" until it approves it. The app is a **Public Client** with the redirect
 `http://127.0.0.1:8765/callback`. Never create a client secret for it. Discord does not allow its Application ID in the code of an open
 source project, so the build takes it from the environment. Never write it into this repository. Without it nobody can log in. Forks
 need an app of their own.
