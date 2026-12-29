@@ -59,6 +59,8 @@ If the question is gone, turn the plugin off and on again, or use the action **L
 - The Discord login is stored encrypted for your Windows user. **Log out of Discord** ends the access and deletes it. You can
   also remove MoBro in Discord under **User Settings > Authorized Apps**.
 
+All details: [Privacy](https://github.com/ModBros/mobro-plugin-discord/blob/main/PRIVACY.md)
+
 ---
 
 ## Settings

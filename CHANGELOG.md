@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.2 - Unreleased
 
+### Added
+
+- Privacy text, also part of the package
+
 ### Changed
 
 - Uses the new Discord app "MoBro", so Discord asks once more for permission

@@ -21,6 +21,7 @@ Requires MoBro 1.8 or later.
 For more information, features, setup and configuration, please refer to
 the [MoBro Marketplace Page](marketplace.md).
 
+- [Privacy](PRIVACY.md)
 - [Metric contract](docs/metric-contract.md) for widget packs and layouts
 - [Tools](tools/README.md) for development without a real Discord
 
